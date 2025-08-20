@@ -1,0 +1,25 @@
+<form [formGroup]="form">
+    <div class="mb-3">
+        <label for="userName" class="form-label">Username</label>
+        <input formControlName="username" id="userName" type="text" class="form-control">
+        @if (username?.touched && username?.invalid){
+        <div class="alert alert-danger mt-1">Username is Required</div>
+        }
+    </div>
+    <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input formControlName="password" id="password" type="password" class="form-control">
+        @if (password?.touched && password?.invalid) {
+        <div class="alert alert-danger mt-1">
+            @if (password?.hasError('required')) {
+            Password is Required
+            }
+            @if (password?.hasError('minlength')) {
+            Password Minimum Length Should be 5
+            }
+        </div>
+        }
+
+    </div>
+    <button class="btn btn-primary">Submit</button>
+</form>
